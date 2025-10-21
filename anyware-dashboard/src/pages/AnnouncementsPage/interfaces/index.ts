@@ -4,7 +4,6 @@ export type {
   UpdateAnnouncementData,
   AnnouncementFormData,
   AnnouncementResponse,
-  AnnouncedPeopleType,
 } from './announcement.interface';
 
 

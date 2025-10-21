@@ -76,7 +76,7 @@ const coursesSlice = createSlice({
       .addCase(fetchCourseById.fulfilled, (state, action) => {
         state.loading = false;
         if (action.payload) {
-          const existingIndex = state.courses.findIndex(course => course._id === action.payload!._id);
+          const existingIndex = state.courses.findIndex((course: Course) => course._id === action.payload!._id);
           if (existingIndex >= 0) {
             state.courses[existingIndex] = action.payload;
           } else {
