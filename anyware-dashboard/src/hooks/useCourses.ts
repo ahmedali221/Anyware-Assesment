@@ -1,4 +1,3 @@
-// Simple hook for courses
 import { useState, useEffect } from 'react'
 import { courseService } from '../services/courseService'
 

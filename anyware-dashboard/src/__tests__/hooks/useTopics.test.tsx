@@ -1,12 +1,12 @@
-// Simple tests for useTopics hook
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, waitFor } from '@testing-library/react'
 import { useTopics } from '../../hooks/useTopics'
 
-// Mock the topic service
+const mockGetTopics = vi.fn()
+
 vi.mock('../../services/topicService', () => ({
   topicService: {
-    getTopics: vi.fn(),
+    getTopics: mockGetTopics,
   },
 }))
 
@@ -16,8 +16,7 @@ describe('useTopics', () => {
   })
 
   it('should start with empty topics array', async () => {
-    const mockTopicService = await import('../../services/topicService')
-    mockTopicService.topicService.getTopics.mockResolvedValue([])
+    mockGetTopics.mockResolvedValue([])
     
     const { result } = renderHook(() => useTopics())
     
@@ -29,12 +28,11 @@ describe('useTopics', () => {
   })
 
   it('should fetch topics on mount', async () => {
-    const mockTopicService = await import('../../services/topicService')
     const mockTopics = [
       { _id: '1', title: 'Topic 1' },
       { _id: '2', title: 'Topic 2' },
     ]
-    mockTopicService.topicService.getTopics.mockResolvedValue(mockTopics)
+    mockGetTopics.mockResolvedValue(mockTopics)
     
     const { result } = renderHook(() => useTopics())
     
@@ -44,8 +42,7 @@ describe('useTopics', () => {
   })
 
   it('should handle errors when fetching topics', async () => {
-    const mockTopicService = await import('../../services/topicService')
-    mockTopicService.topicService.getTopics.mockRejectedValue(new Error('Network error'))
+    mockGetTopics.mockRejectedValue(new Error('Network error'))
     
     const { result } = renderHook(() => useTopics())
     
@@ -55,12 +52,11 @@ describe('useTopics', () => {
   })
 
   it('should set loading to true while fetching', async () => {
-    const mockTopicService = await import('../../services/topicService')
     let resolvePromise: (value: any) => void
     const promise = new Promise((resolve) => {
       resolvePromise = resolve
     })
-    mockTopicService.topicService.getTopics.mockReturnValue(promise)
+    mockGetTopics.mockReturnValue(promise)
     
     const { result } = renderHook(() => useTopics())
     

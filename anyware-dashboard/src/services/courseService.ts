@@ -1,13 +1,8 @@
-// Simple course service - placeholder implementation
 import api from './api'
 
 export interface Course {
-  _id: string;
-  title: string;
-  assignedUser: string;
-  topics: string[];
-  createdAt: string;
-  updatedAt: string;
+  _id: string
+  title: string
 }
 
 class CourseService {

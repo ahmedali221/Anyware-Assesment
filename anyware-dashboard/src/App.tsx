@@ -12,7 +12,6 @@ import AnnouncementsPage from './pages/AnnouncementsPage/AnnouncementsPage';
 import requireAuth from './hoc/requireAuth';
 import './App.css';
 
-// Create Material-UI theme
 const theme = createTheme({
   palette: {
     primary: {
@@ -24,17 +23,14 @@ const theme = createTheme({
   },
 });
 
-// Protect dashboard routes with authentication HOC
 const ProtectedDashboardPage = requireAuth(DashboardPage);
 const ProtectedQuizzesPage = requireAuth(QuizzesPage);
 const ProtectedAnnouncementsPage = requireAuth(AnnouncementsPage);
 
-// Protected layout wrapper
 const ProtectedDashboardLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return <DashboardLayout>{children}</DashboardLayout>;
 };
 
-// App content with loading state
 const AppContent: React.FC = () => {
   const dispatch = useAppDispatch();
   const { loading } = useAppSelector((state) => state.auth);
@@ -44,16 +40,14 @@ const AppContent: React.FC = () => {
   }, [dispatch]);
 
   if (loading) {
-    return null; // Don't render anything while checking authentication
+    return null;
   }
 
   return (
     <Router>
       <Routes>
-        {/* Public Route - Home/Login Page */}
         <Route path="/" element={<HomePage />} />
 
-            {/* Protected Routes - Wrapped in DashboardLayout */}
             <Route
               path="/dashboard"
               element={

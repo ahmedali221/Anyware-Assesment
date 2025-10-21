@@ -1,9 +1,7 @@
-// Simple tests for useTranslations hook
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
 import { useTranslations } from '../../hooks/useTranslations'
 
-// Mock react-i18next
 const mockI18n = {
   changeLanguage: vi.fn(),
   language: 'en',

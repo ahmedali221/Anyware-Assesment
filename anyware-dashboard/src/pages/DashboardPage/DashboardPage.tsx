@@ -26,7 +26,6 @@ const DashboardPage: React.FC = () => {
   const { announcements, loading: announcementsLoading } = useAppSelector((state) => state.announcements);
   const { quizzes, loading: quizzesLoading } = useAppSelector((state) => state.quizzes);
 
-  // Fetch data on component mount
   useEffect(() => {
     dispatch(fetchAnnouncements());
     dispatch(fetchQuizzes());

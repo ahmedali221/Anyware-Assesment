@@ -1,7 +1,5 @@
-// Simple tests for api.ts
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
-// Mock axios completely
 vi.mock('axios', () => ({
   default: {
     create: vi.fn(() => ({
@@ -21,7 +19,6 @@ describe('api', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     
-    // Mock localStorage
     Object.defineProperty(window, 'localStorage', {
       value: {
         getItem: vi.fn(),
@@ -34,7 +31,6 @@ describe('api', () => {
   })
 
   it('should import without errors', async () => {
-    // Just test that the module can be imported
     const apiModule = await import('../../services/api')
     expect(apiModule.default).toBeDefined()
   })

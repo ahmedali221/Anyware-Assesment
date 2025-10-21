@@ -1,7 +1,5 @@
-// Simple tests for quizService
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
-// Mock the entire api module to prevent axios issues
 vi.mock('../../../services/api', () => ({
   default: {
     get: vi.fn(),
@@ -11,7 +9,6 @@ vi.mock('../../../services/api', () => ({
   },
 }))
 
-// Mock the interfaces
 vi.mock('../../pages/QuizzesPage/interfaces/quiz.interface', () => ({
   CreateQuizData: {},
   UpdateQuizData: {},
@@ -23,7 +20,6 @@ describe('quizService', () => {
   })
 
   it('should be able to import quizService', async () => {
-    // Use dynamic import instead of require
     const quizServiceModule = await import('../../pages/QuizzesPage/services/quizService')
     
     expect(quizServiceModule.default).toBeDefined()

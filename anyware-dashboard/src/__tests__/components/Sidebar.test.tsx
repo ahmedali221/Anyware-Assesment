@@ -1,4 +1,3 @@
-// Simple tests for Sidebar component
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '../../test/utils'
 import Sidebar from '../../components/Sidebar'
@@ -56,6 +55,6 @@ describe('Sidebar', () => {
     render(<Sidebar />)
     
     const navigationItems = screen.getAllByRole('link')
-    expect(navigationItems).toHaveLength(3) // Dashboard, Announcements, Quizzes
+    expect(navigationItems).toHaveLength(3)
   })
 })

@@ -1,4 +1,3 @@
-// Simple hook for topics
 import { useState, useEffect } from 'react'
 import { topicService } from '../services/topicService'
 

@@ -1,7 +1,5 @@
-// Simple tests for authService
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
-// Mock axios completely
 vi.mock('axios', () => ({
   default: {
     create: vi.fn(() => ({
@@ -11,7 +9,6 @@ vi.mock('axios', () => ({
   },
 }))
 
-// Mock the api module
 vi.mock('../../services/api', () => ({
   default: {
     get: vi.fn(),
@@ -23,7 +20,6 @@ describe('authService', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     
-    // Mock localStorage
     Object.defineProperty(window, 'localStorage', {
       value: {
         getItem: vi.fn(),

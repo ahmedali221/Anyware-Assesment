@@ -1,12 +1,8 @@
-// Simple topic service - placeholder implementation
 import api from '../services/api'
 
 export interface Topic {
-  _id: string;
-  title: string;
-  course: string;
-  createdAt: string;
-  updatedAt: string;
+  _id: string
+  title: string
 }
 
 class TopicService {
